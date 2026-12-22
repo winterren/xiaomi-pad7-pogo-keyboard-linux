@@ -1,0 +1,20 @@
+[Unit]
+Description=Uke pogo keyboard authentication provider
+ConditionFirmware=device-tree-compatible(xiaomi,uke)
+ConditionPathExists=/dev/tee0
+After=systemd-udev-trigger.service
+BindsTo=sys-class-leds-uke\x2dpogo::micmute.device
+After=sys-class-leds-uke\x2dpogo::micmute.device
+
+[Service]
+Type=notify
+ExecStart=/usr/libexec/uke-pogo-auth --serve
+TimeoutStartSec=10
+TimeoutStopSec=5
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX

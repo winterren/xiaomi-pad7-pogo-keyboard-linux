@@ -1,0 +1,7 @@
+# Start the Uke pogo authentication provider as soon as the hid-nanosic-uke
+# driver creates its LED class devices. The provider reads the RPMB-stored
+# offline key through QTEE listener 0x2000 and answers the kernel auth_request
+# handoff. Binding to the micmute LED device stops the provider if the driver
+# is unbound; the next probe triggers this rule again.
+ACTION=="add", SUBSYSTEM=="leds", KERNEL=="uke-pogo::micmute", DRIVERS=="hid-nanosic-uke", TAG+="systemd", ENV{SYSTEMD_ALIAS}+="/sys/class/leds/uke-pogo::micmute", ENV{SYSTEMD_WANTS}+="uke-pogo-auth.service"
+ACTION=="add", SUBSYSTEM=="leds", KERNEL=="uke-pogo::kbd_backlight", DRIVERS=="hid-nanosic-uke", TAG+="systemd", ENV{SYSTEMD_ALIAS}+="/sys/class/leds/uke-pogo::kbd_backlight", ENV{SYSTEMD_WANTS}+="uke-pogo-auth.service"
